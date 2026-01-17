@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Websocket</title>
+    </head>
+    <body>
+        <button onclick="sendMessage()">Send Message</button>
+        <script>
+            const socket = new WebSocket('ws://localhost:3000')
+
+            socket.onopen = () => {
+                console.log('Connected to websocket server')
+            }
+
+            socket.onmessage = (event) => {
+                console.log('Message from server: ', event.data)
+            }
+
+            socket.onclose = (event) => {
+                console.log('WebSocket closed')
+            }
+
+            function sendMessage(message){
+                socket.send(message)
+            }
+        </script>
+    </body>
+</html>
