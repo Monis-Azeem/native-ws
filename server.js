@@ -11,6 +11,7 @@ const wss = new WebSocketServer({server})
 wss.on('connection', (ws, request) => {
     ws.isAlive = true
     const connections = new Map()
+    let count = 1
 
     ws.on('pong', () => {
         console.log('Pong received from client')
@@ -24,12 +25,15 @@ wss.on('connection', (ws, request) => {
         if(ws.isAlive === false){
             clearInterval(interval)
             console.log('terminating websocket as no client detected')
+            count = 0
             return ws.terminate()
         }// if we didn't receive pong, then this if condition will work
 
         ws.isAlive = false //This is done false to wait to receive pong, if we didnt get anything, then when next interval will run websocket will terminate.
         console.log('Sending ping to client')
         ws.ping()
+        ws.send(`Message ${count} from server`)
+        count++
     }, 3000)
 
 })
